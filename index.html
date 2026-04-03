@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anutrisha ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* 💖 Lock Screen */
+#lock {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff4b5c, #ff9a9e);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#lock input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+}
+
+#lock button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: white;
+    color: #ff4b5c;
+}
+
+/* ✨ Sparkle */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/7b1Jg7C.png');
+    opacity: 0.2;
+    animation: sparkle 20s linear infinite;
+}
+
+@keyframes sparkle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1000px); }
+}
+
+.container {
+    padding: 20px;
+}
+
+/* 💕 Floating hearts */
+.heart {
+    position: fixed;
+    color: pink;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* 📸 Slideshow */
+#slideshow img {
+    width: 90%;
+    max-width: 300px;
+    border-radius: 20px;
+    margin: 10px;
+    display: none;
+}
+
+/* 📸 Gallery */
+#gallery img {
+    width: 45%;
+    border-radius: 15px;
+    margin: 5px;
+}
+
+/* 🎉 Button */
+button {
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    background: #ff4b5c;
+    color: white;
+    font-size: 1rem;
+    margin-top: 20px;
+}
+
+/* ⌨️ Typing */
+#typing {
+    font-size: 1.1rem;
+    margin-top: 20px;
+    min-height: 60px;
+}
+
+/* Confetti */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔒 Lock Screen -->
+<div id="lock">
+    <h2>Only for Anutrisha ❤️</h2>
+    <input type="password" id="pass" placeholder="Enter Password 💖">
+    <br><br>
+    <button onclick="checkPass()">Unlock</button>
+</div>
+
+<!-- 🎵 Music -->
+<audio id="music" loop>
+    <source src="your-music.mpeg" type="audio/mpeg">
+</audio>
+
+<canvas id="confetti"></canvas>
+
+<div class="container" id="main" style="display:none;">
+
+    <h1>Happy Birthday Anutrisha 💖</h1>
+
+    <!-- ⌨️ Typing message -->
+    <div id="typing"></div>
+
+    <!-- 🎉 Button -->
+    <button onclick="startMagic()">Start Surprise 🎉</button>
+
+    <!-- 📸 Slideshow -->
+    <div id="slideshow">
+        <img src="photo1.jpeg">
+        <img src="photo2.jpeg">
+        <img src="photo3.jpeg">
+        <img src="photo4.jpeg">
+        <img src="photo5.jpeg">
+        <img src="photo11.jpeg">
+        <img src="photo12.jpeg">
+    </div>
+
+    <!-- 📸 Gallery -->
+    <div id="gallery" style="display:none;">
+        <h2>Our Memories 💕</h2>
+        <img src="photo6.jpeg">
+        <img src="photo7.jpeg">
+        <img src="photo8.jpeg">
+        <img src="photo9.jpeg">
+        <img src="photo10.jpeg">
+    </div>
+
+    <p>Forever yours, Arup ❤️</p>
+</div>
+
+<script>
+    function checkPass() {
+    let p = document.getElementById("pass").value;
+
+    if (p === "arup") {   // 👉 change password here
+        openSite();
+    } else {
+        alert("Wrong password 💔");
+    }
+}
+// 🔒 Open screen
+function openSite() {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    document.getElementById("music").play();
+    startTyping();
+}
+
+// ⌨️ Typing effect
+const text = `Happy Birthday, Anutrisha ❤️🎂✨
+
+It still feels unreal how a simple ramp walk rehearsal turned into my favorite story 💫
+From those fest days to now… you’ve become my constant, my peace, my happiness 💖
+
+You’re not just someone I met in college…
+you’re the reason my ordinary days feel special 😊🌸
+
+Your smile >> everything 😍
+Your presence >> my comfort 🫶
+
+I don’t just wish you happiness…
+I wish you a life full of dreams coming true ✨
+
+And no matter what—
+I’ll always be right here, cheering for you, loving you, choosing you 💕
+
+Happy Birthday once again, my favorite person 🥺❤️`;
+let i = 0;
+
+function startTyping() {
+    let speed = 30;
+    function type() {
+        if (i < text.length) {
+            document.getElementById("typing").innerHTML = text.substring(0, i).replace(/\n/g, "<br>");
+            i++;
+            setTimeout(type, speed);
+        }
+    }
+    type();
+}
+
+// 🎉 Start magic
+function startMagic() {
+    startConfetti();
+    showSlides();
+    document.getElementById("gallery").style.display = "block";
+    createHearts();
+}
+
+// 💕 Hearts
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+
+// 📸 Slideshow
+let slideIndex = 0;
+function showSlides() {
+    let slides = document.querySelectorAll("#slideshow img");
+    slides.forEach(s => s.style.display = "none");
+    slideIndex++;
+    if (slideIndex > slides.length) slideIndex = 1;
+    slides[slideIndex - 1].style.display = "block";
+    setTimeout(showSlides, 2000);
+}
+
+// 🎉 Confetti
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+function createConfetti() {
+    for (let i = 0; i < 150; i++) {
+        confetti.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 6 + 2,
+            d: Math.random() * 5 + 2
+        });
+    }
+}
+
+function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fillStyle = "white";
+        ctx.fill();
+        c.y += c.d;
+        if (c.y > canvas.height) c.y = 0;
+    });
+    requestAnimationFrame(drawConfetti);
+}
+
+function startConfetti() {
+    confetti = [];
+    createConfetti();
+    drawConfetti();
+}
+</script>
+
+</body>
+</html>
